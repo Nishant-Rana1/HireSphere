@@ -41,7 +41,7 @@ export default function Navbar() {
     const userId = user?._id || user?.id;
     if (!isAuthenticated || !userId) return undefined;
 
-    const socket = io('/', {
+    const socket = io(import.meta.env.VITE_API_URL, {
       transports: ['websocket', 'polling'],
       withCredentials: true,
     });
