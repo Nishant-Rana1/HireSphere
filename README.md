@@ -145,3 +145,7 @@ All seeded accounts use the password: `password123`
 | **Analytics & Offers** | `GET /api/analytics/recruiter`, `POST /api/analytics/offer-letter`, `POST /api/analytics/offer-letter/send`, `GET /api/analytics/offer-letter/:applicationId/download` |
 | **Admin** | `GET /api/admin/analytics`, `GET /api/admin/recruiters/pending\|approved\|rejected`, `PATCH /api/admin/recruiters/:id/approve\|reject`, `GET /api/admin/companies`, `PATCH /api/admin/companies/:id/verify`, `GET /api/admin/users`, `PATCH /api/admin/users/:id/status`, `GET /api/admin/jobs`, `PATCH /api/admin/jobs/:id/moderate`, `GET /api/admin/logs` |
 | **Notifications** | `GET /api/notifications`, `PATCH /api/notifications/:id/read`, `PATCH /api/notifications/read-all` |
+
+## Live Demo
+
+- **Live Website:** https://hiresphere.amplify.app
