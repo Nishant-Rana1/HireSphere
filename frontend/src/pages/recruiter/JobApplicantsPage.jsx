@@ -20,7 +20,7 @@ import SkillMatchBadge from '../../components/common/SkillMatchBadge';
 import Modal from '../../components/common/Modal';
 import ScorecardModal from '../../components/recruiter/ScorecardModal';
 import OfferLetterModal from '../../components/recruiter/OfferLetterModal';
-import API from '../../services/api';
+import API, { BACKEND_URL } from '../../services/api';
 
 const stages = ['all', 'Applied', 'Under Review', 'Shortlisted', 'Interview Scheduled', 'Selected', 'Rejected'];
 
@@ -253,7 +253,11 @@ export default function JobApplicantsPage() {
                   {/* Left: View Resume */}
                   {app.resumeUrl ? (
                     <a
-                      href={app.resumeUrl}
+                      href={
+  app.resumeUrl?.startsWith('http')
+    ? app.resumeUrl
+    : `${BACKEND_URL}${app.resumeUrl}`
+}
                       target="_blank"
                       rel="noreferrer"
                       className="text-xs font-bold text-[#20a7db] hover:text-[#1c96c5] flex items-center gap-1"

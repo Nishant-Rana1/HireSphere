@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
@@ -17,7 +18,7 @@ import {
   FolderGit2,
   Trophy,
 } from 'lucide-react';
-import API from '../../services/api';
+import API, { BACKEND_URL } from '../../services/api';
 import { setCandidateProfile, updateUserFields } from '../../redux/slices/authSlice';
 import ResumeReviewModal from '../../components/candidate/ResumeReviewModal';
 
@@ -811,7 +812,11 @@ export default function CandidateProfilePage() {
                     {formData.resumeOriginalName || 'Resume Document'}
                   </h4>
                   <a
-                    href={formData.resumeUrl}
+                    href={
+                      formData.resumeUrl?.startsWith('http')
+                        ? formData.resumeUrl
+                        : `${BACKEND_URL}${formData.resumeUrl}`
+                    }
                     target="_blank"
                     rel="noreferrer"
                     className="text-[11px] text-[#20a7db] hover:text-[#1c96c5] flex items-center gap-1 font-semibold"
